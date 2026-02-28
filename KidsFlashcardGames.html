@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Kids Learning World 🌈</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+            background: linear-gradient(135deg, #ffecd2, #fcb69f, #ffecd2);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 12px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 20px 18px;
+            width: 100%;
+            max-width: 480px;
+            margin: 8px auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: clamp(22px, 6vw, 34px);
+            color: #ff6b9d;
+            text-shadow: 2px 2px 0 #ffd1e8;
+            margin-bottom: 4px;
+        }
+
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin: 12px 0;
+        }
+
+        .tab {
+            padding: 7px 13px;
+            border-radius: 20px;
+            border: none;
+            font-size: clamp(11px, 3vw, 14px);
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            color: white;
+        }
+
+        .tab:active { transform: scale(0.94); }
+        .tab.all    { background: linear-gradient(135deg, #6c63ff, #a855f7); }
+        .tab.colour { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .tab.bird   { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+        .tab.animal { background: linear-gradient(135deg, #fa8231, #f9ca24); }
+        .tab.insect { background: linear-gradient(135deg, #0652DD, #1289A7); }
+        .tab.tree   { background: linear-gradient(135deg, #11998e, #38ef7d); }
+        .tab.active-tab { outline: 4px solid #333; outline-offset: 2px; }
+
+        .progress-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: clamp(12px, 3vw, 15px);
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar-wrap {
+            background: #f0f0f0;
+            border-radius: 10px;
+            height: 10px;
+            margin-bottom: 14px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #f093fb, #f5576c);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .card {
+            border-radius: 24px;
+            padding: 18px 14px 22px;
+            margin-bottom: 16px;
+            transition: background 0.5s;
+        }
+
+        .emoji-display {
+            font-size: clamp(90px, 28vw, 140px);
+            line-height: 1.1;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .colour-swatch {
+            width: clamp(130px, 42vw, 190px);
+            height: clamp(130px, 42vw, 190px);
+            border-radius: 50%;
+            margin: 10px auto 14px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            border: 6px solid white;
+        }
+
+        .item-name {
+            font-size: clamp(26px, 8vw, 42px);
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 6px;
+            text-transform: capitalize;
+        }
+
+        .item-fact {
+            font-size: clamp(13px, 3.5vw, 17px);
+            color: #555;
+            margin-bottom: 14px;
+            min-height: 22px;
+            line-height: 1.5;
+        }
+
+        .category-label {
+            display: inline-block;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: clamp(12px, 3vw, 15px);
+            font-weight: bold;
+            color: white;
+            margin-bottom: 14px;
+        }
+
+        .nav-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-nav {
+            flex: 1;
+            max-width: 160px;
+            padding: 14px 10px;
+            font-size: clamp(15px, 4.5vw, 20px);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-nav:active { transform: scale(0.96); }
+
+        .btn-prev {
+            background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+            box-shadow: 0 4px 15px rgba(161,140,209,0.4);
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            box-shadow: 0 4px 15px rgba(240,147,251,0.4);
+        }
+
+        /* End Screen */
+        .end-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .end-screen h2 {
+            font-size: clamp(26px, 8vw, 44px);
+            color: #ff6b9d;
+            margin-bottom: 8px;
+        }
+
+        .end-trophy {
+            font-size: clamp(70px, 22vw, 110px);
+            margin: 8px 0;
+        }
+
+        .end-msg {
+            font-size: clamp(16px, 4.5vw, 22px);
+            color: #6c63ff;
+            font-weight: bold;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .btn-play-again {
+            background: linear-gradient(135deg, #6c63ff, #a855f7);
+            color: white;
+            border-radius: 50px;
+            padding: 15px 45px;
+            font-size: clamp(16px, 4.5vw, 22px);
+            box-shadow: 0 5px 20px rgba(108,99,255,0.4);
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* End celebration only */
+        .floating {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: clamp(22px, 6vw, 32px);
+            top: -40px;
+            animation: floatDown 3.5s ease-in forwards;
+        }
+
+        @keyframes floatDown {
+            0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Main Screen -->
+    <div id="mainScreen">
+        <h1>🌈 Kids Learning World!</h1>
+
+        <div class="category-tabs" id="tabRow"></div>
+
+        <div class="progress-row">
+            <span id="progressText">1 of 115</span>
+            <span id="categoryName">🌈 All</span>
+        </div>
+        <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progressBar" style="width:0%"></div>
+        </div>
+
+        <div class="card" id="card">
+            <div class="category-label" id="cardLabel">🎨 Colour</div>
+            <div class="emoji-display" id="emojiDisplay"></div>
+            <div class="colour-swatch" id="colourSwatch" style="display:none"></div>
+            <div class="item-name" id="itemName"></div>
+            <div class="item-fact" id="itemFact"></div>
+        </div>
+
+        <div class="nav-row">
+            <button class="btn-nav btn-prev" onclick="navigate(-1)">◀ Back</button>
+            <button class="btn-nav btn-next" onclick="navigate(1)">Next ▶</button>
+        </div>
+    </div>
+
+    <!-- End Screen -->
+    <div id="endScreen" class="end-screen">
+        <h2>🎉 Amazing Job! 🎉</h2>
+        <div class="end-trophy">🏆</div>
+        <div class="end-msg" id="endMsg"></div>
+        <button class="btn-play-again" onclick="location.reload()">🔄 Start Again</button>
+    </div>
+
+</div>
+
+<script>
+const allItems = [
+
+    // ── COLOURS: VIBGYOR ──────────────────────────────────────────────
+    { category:"colour", name:"Violet",      hex:"#8B00FF", fact:"Violet is the last colour of the rainbow! 🌈" },
+    { category:"colour", name:"Indigo",      hex:"#4B0082", fact:"Indigo is a deep blue-purple — found in the rainbow! 🌈" },
+    { category:"colour", name:"Blue",        hex:"#1565C0", fact:"The sky and ocean are blue! 🌊☁️" },
+    { category:"colour", name:"Green",       hex:"#2E7D32", fact:"Grass and leaves are green! 🌿" },
+    { category:"colour", name:"Yellow",      hex:"#F9A825", fact:"The sun is bright yellow! ☀️" },
+    { category:"colour", name:"Orange",      hex:"#E65100", fact:"Oranges and pumpkins are orange! 🎃🍊" },
+    { category:"colour", name:"Red",         hex:"#C62828", fact:"Strawberries and fire engines are red! 🍓🚒" },
+
+    // ── COLOURS: WELL-KNOWN ───────────────────────────────────────────
+    { category:"colour", name:"Pink",        hex:"#F06292", fact:"Flamingos and roses can be pink! 🦩🌸" },
+    { category:"colour", name:"Purple",      hex:"#6A1B9A", fact:"Purple is made by mixing red and blue! 🟣" },
+    { category:"colour", name:"White",       hex:"#E8E8E8", fact:"Snow and clouds are white! ❄️☁️" },
+    { category:"colour", name:"Black",       hex:"#212121", fact:"The night sky is very dark black! 🌑" },
+    { category:"colour", name:"Brown",       hex:"#5D4037", fact:"Soil, wood and chocolate are brown! 🍫🌳" },
+    { category:"colour", name:"Gold",        hex:"#F9A825", fact:"Trophies and crowns are gold! 👑🏆" },
+    { category:"colour", name:"Silver",      hex:"#9E9E9E", fact:"Coins and some stars look silver! 🪙" },
+    { category:"colour", name:"Grey",        hex:"#757575", fact:"Clouds on a rainy day look grey! 🌧️" },
+
+    // ── COLOURS: LESS KNOWN / RARE ────────────────────────────────────
+    { category:"colour", name:"Teal",        hex:"#008080", fact:"Teal is a mix of blue and green — like a tropical sea! 🌊" },
+    { category:"colour", name:"Turquoise",   hex:"#00BCD4", fact:"Turquoise is a bright blue-green gemstone colour! 💎" },
+    { category:"colour", name:"Coral",       hex:"#FF7043", fact:"Coral is a warm pink-orange — like coral reefs! 🪸" },
+    { category:"colour", name:"Lavender",    hex:"#CE93D8", fact:"Lavender is a soft light purple — like the flower! 💜" },
+    { category:"colour", name:"Lilac",       hex:"#EA80FC", fact:"Lilac is a pale pinkish-purple, lighter than lavender! 🌸" },
+    { category:"colour", name:"Mauve",       hex:"#CE93D8", fact:"Mauve is a dusty, muted purple-pink colour! 🌷" },
+    { category:"colour", name:"Crimson",     hex:"#B71C1C", fact:"Crimson is a very deep, rich red colour! 🔴" },
+    { category:"colour", name:"Scarlet",     hex:"#E53935", fact:"Scarlet is a bright fiery red with a hint of orange! 🔥" },
+    { category:"colour", name:"Maroon",      hex:"#880E4F", fact:"Maroon is a dark brownish-red colour! 🟤" },
+    { category:"colour", name:"Cerulean",    hex:"#039BE5", fact:"Cerulean is a bright sky-blue colour! ☀️🌤️" },
+    { category:"colour", name:"Cobalt",      hex:"#1976D2", fact:"Cobalt is a strong deep blue — used in paints! 🎨" },
+    { category:"colour", name:"Azure",       hex:"#0288D1", fact:"Azure is a bright blue — like a clear sky! ☁️" },
+    { category:"colour", name:"Magenta",     hex:"#AD1457", fact:"Magenta is a bold mix of red and pink! 💗" },
+    { category:"colour", name:"Amber",       hex:"#FF8F00", fact:"Amber is a warm golden-orange — like tree sap! 🌟" },
+    { category:"colour", name:"Ivory",       hex:"#F5F0DC", fact:"Ivory is a creamy off-white — like elephant tusks! 🐘" },
+    { category:"colour", name:"Emerald",     hex:"#00897B", fact:"Emerald is a vivid deep green — like the precious gem! 💚" },
+    { category:"colour", name:"Peach",       hex:"#FFAB91", fact:"Peach is a soft pink-orange — just like the fruit! 🍑" },
+    { category:"colour", name:"Mint",        hex:"#A5D6A7", fact:"Mint is a very pale fresh green — like mint leaves! 🌿" },
+    { category:"colour", name:"Ochre",       hex:"#F9A825", fact:"Ochre is a natural earthy yellow-brown colour! 🏜️" },
+    { category:"colour", name:"Vermilion",   hex:"#E53935", fact:"Vermilion is a bright orange-red used by artists! 🎨" },
+
+    // ── BIRDS ─────────────────────────────────────────────────────────
+    { category:"bird", name:"Robin",          emoji:"🐦", fact:"Ireland and the UK's favourite red-breasted bird! 🇮🇪🇬🇧" },
+    { category:"bird", name:"Puffin",         emoji:"🐧", fact:"Puffins nest on sea cliffs around Ireland! 🇮🇪🌊" },
+    { category:"bird", name:"Bald Eagle",     emoji:"🦅", fact:"The national bird of the USA — a symbol of freedom! 🇺🇸" },
+    { category:"bird", name:"Flamingo",       emoji:"🦩", fact:"A beautiful pink bird that stands on one leg! 🌸" },
+    { category:"bird", name:"Peacock",        emoji:"🦚", fact:"India's national bird — it has stunning tail feathers! 🇮🇳" },
+    { category:"bird", name:"Parrot",         emoji:"🦜", fact:"Clever birds that can copy your words! 🗣️" },
+    { category:"bird", name:"Penguin",        emoji:"🐧", fact:"Penguins cannot fly but are brilliant swimmers! 🧊🏊" },
+    { category:"bird", name:"Ostrich",        emoji:"🦤", fact:"The world's biggest bird — from Africa! 🌍" },
+    { category:"bird", name:"Kookaburra",     emoji:"🐦", fact:"An Australian bird famous for its laughing call! 🇦🇺😄" },
+    { category:"bird", name:"Owl",            emoji:"🦉", fact:"Owls can turn their heads almost all the way around! 😮" },
+    { category:"bird", name:"Swan",           emoji:"🦢", fact:"Beautiful white swans glide on Ireland's lakes! 🇮🇪" },
+    { category:"bird", name:"Hummingbird",    emoji:"🐦", fact:"The tiniest bird — its wings beat super fast! ⚡" },
+    { category:"bird", name:"Kingfisher",     emoji:"🐦", fact:"A jewel-coloured bird that dives to catch fish! 💎" },
+    { category:"bird", name:"Toucan",         emoji:"🦜", fact:"Has a huge colourful beak and loves tropical fruit! 🍌" },
+    { category:"bird", name:"Eagle",          emoji:"🦅", fact:"Eagles have incredible eyesight and soar very high! 🌤️" },
+
+    // ── ANIMALS ───────────────────────────────────────────────────────
+    { category:"animal", name:"Red Fox",      emoji:"🦊", fact:"Red foxes are very common in Ireland and the UK! 🇮🇪🇬🇧" },
+    { category:"animal", name:"Hedgehog",     emoji:"🦔", fact:"Hedgehogs curl into a spiky ball when scared! 🌿" },
+    { category:"animal", name:"Badger",       emoji:"🦡", fact:"Badgers live underground in Ireland and the UK! 🏡" },
+    { category:"animal", name:"Elephant",     emoji:"🐘", fact:"The biggest land animal — lives in Africa and India! 🌍🇮🇳" },
+    { category:"animal", name:"Lion",         emoji:"🦁", fact:"Lions are called the King of the Jungle! 👑 Africa 🌍" },
+    { category:"animal", name:"Giraffe",      emoji:"🦒", fact:"The tallest animal in the world — from Africa! 🌍" },
+    { category:"animal", name:"Kangaroo",     emoji:"🦘", fact:"Kangaroos carry their babies in a pouch! 🇦🇺" },
+    { category:"animal", name:"Koala",        emoji:"🐨", fact:"Koalas sleep up to 22 hours a day! 😴 Australia 🇦🇺" },
+    { category:"animal", name:"Tiger",        emoji:"🐯", fact:"Tigers are the biggest wild cats — from India! 🇮🇳" },
+    { category:"animal", name:"Polar Bear",   emoji:"🐻‍❄️", fact:"Polar bears swim in icy Arctic waters! 🧊" },
+    { category:"animal", name:"Dolphin",      emoji:"🐬", fact:"Dolphins are super smart and love to play! 🌊" },
+    { category:"animal", name:"Cheetah",      emoji:"🐆", fact:"The fastest land animal on Earth — from Africa! 🌍⚡" },
+    { category:"animal", name:"Gorilla",      emoji:"🦍", fact:"Gorillas are very gentle giants from Africa! 🌿" },
+    { category:"animal", name:"Deer",         emoji:"🦌", fact:"Wild deer roam the forests of Ireland! 🇮🇪🌲" },
+    { category:"animal", name:"Otter",        emoji:"🦦", fact:"Otters hold hands while sleeping so they don't drift apart! 🥰" },
+
+    // ── INSECTS ───────────────────────────────────────────────────────
+    { category:"insect", name:"Butterfly",      emoji:"🦋", fact:"Butterflies start life as a caterpillar! 🐛➡️🦋" },
+    { category:"insect", name:"Bee",            emoji:"🐝", fact:"Bees make honey and help flowers grow! 🌸🍯" },
+    { category:"insect", name:"Ladybug",        emoji:"🐞", fact:"Ladybugs eat tiny insects called aphids to help plants! 🌿" },
+    { category:"insect", name:"Grasshopper",    emoji:"🦗", fact:"Grasshoppers can jump 20 times their own body length! 🌾" },
+    { category:"insect", name:"Ant",            emoji:"🐜", fact:"Ants can carry 50 times their own body weight! 💪" },
+    { category:"insect", name:"Caterpillar",    emoji:"🐛", fact:"Caterpillars transform into beautiful butterflies! 🦋" },
+    { category:"insect", name:"Firefly",        emoji:"✨", fact:"Fireflies glow in the dark like tiny living lights! 🌙" },
+    { category:"insect", name:"Snail",          emoji:"🐌", fact:"Snails carry their home (shell) on their back! 🏠" },
+    { category:"insect", name:"Spider",         emoji:"🕷️", fact:"Spiders spin silk webs to catch their food! 🕸️" },
+    { category:"insect", name:"Worm",           emoji:"🪱", fact:"Worms help plants grow by keeping soil healthy! 🌱" },
+    { category:"insect", name:"Dragonfly",      emoji:"🪲", fact:"Dragonflies can fly forwards, backwards and sideways! 💫" },
+    { category:"insect", name:"Mosquito",       emoji:"🦟", fact:"Mosquitoes are tiny insects that make a buzzing sound! 🔊" },
+    { category:"insect", name:"Moth",           emoji:"🦋", fact:"Moths love flying towards bright lights at night! 💡" },
+    { category:"insect", name:"Beetle",         emoji:"🪲", fact:"Beetles are the biggest group of insects on Earth! 🌍" },
+    { category:"insect", name:"Praying Mantis", emoji:"🦗", fact:"A Praying Mantis holds its arms like it is praying! 🙏" },
+
+    // ── TREES & PLANTS ────────────────────────────────────────────────
+    { category:"tree", name:"Oak Tree",       emoji:"🌳", fact:"Oak trees grow acorns and can live for hundreds of years! 🇮🇪🇬🇧" },
+    { category:"tree", name:"Shamrock",       emoji:"☘️", fact:"Ireland's most famous plant — a lucky three-leaf clover! 🇮🇪" },
+    { category:"tree", name:"Hawthorn",       emoji:"🌸", fact:"White blossom hawthorn hedges cover the Irish countryside! 🇮🇪" },
+    { category:"tree", name:"Sunflower",      emoji:"🌻", fact:"Sunflowers always turn to face the sun! ☀️" },
+    { category:"tree", name:"Cactus",         emoji:"🌵", fact:"Cacti store water inside and survive in hot deserts! 🏜️" },
+    { category:"tree", name:"Bamboo",         emoji:"🎋", fact:"Bamboo is the fastest growing plant in the world! 🌿" },
+    { category:"tree", name:"Cherry Blossom", emoji:"🌸", fact:"Cherry blossoms bloom beautifully for just a few weeks! 🌸" },
+    { category:"tree", name:"Eucalyptus",     emoji:"🌿", fact:"Eucalyptus trees are loved by koalas in Australia! 🇦🇺🐨" },
+    { category:"tree", name:"Baobab Tree",    emoji:"🌴", fact:"Africa's amazing tree that looks upside-down! 🌍" },
+    { category:"tree", name:"Coconut Palm",   emoji:"🌴", fact:"Coconut palms grow on beautiful tropical beaches! 🏖️" },
+    { category:"tree", name:"Banyan Tree",    emoji:"🌳", fact:"Banyan trees have roots that drop from their branches — from India! 🇮🇳" },
+    { category:"tree", name:"Rose",           emoji:"🌹", fact:"The rose is the national flower of England! 🇬🇧" },
+    { category:"tree", name:"Tulip",          emoji:"🌷", fact:"Colourful tulips bloom beautifully in spring! 🌈" },
+    { category:"tree", name:"Maple Tree",     emoji:"🍁", fact:"Maple leaves turn fiery red and orange in autumn! 🍂" },
+    { category:"tree", name:"Dandelion",      emoji:"🌼", fact:"You can blow on a dandelion and make a wish! 💨" },
+    { category:"tree", name:"Lotus Flower",   emoji:"🪷", fact:"A sacred flower in India that grows on water! 🇮🇳" },
+    { category:"tree", name:"Bluebell",       emoji:"💐", fact:"Bluebell flowers carpet Irish and UK woodlands in spring! 🇮🇪" },
+    { category:"tree", name:"Acacia Tree",    emoji:"🌳", fact:"Acacia trees spread across the African savannah! 🌍" },
+    { category:"tree", name:"Venus Flytrap",  emoji:"🌿", fact:"This plant catches and eats insects — amazing! 😮" },
+    { category:"tree", name:"Pine Tree",      emoji:"🌲", fact:"Pine trees stay green all year and give us pine cones! 🎄" },
+];
+
+// ── CATEGORY CONFIG ───────────────────────────────────────────────────
+const catConfig = {
+    colour: { label:"🎨 Colour", bg:"linear-gradient(135deg,#f093fb,#f5576c)" },
+    bird:   { label:"🐦 Bird",   bg:"linear-gradient(135deg,#43e97b,#38f9d7)" },
+    animal: { label:"🐾 Animal", bg:"linear-gradient(135deg,#fa8231,#f9ca24)" },
+    insect: { label:"🦋 Insect", bg:"linear-gradient(135deg,#0652DD,#1289A7)" },
+    tree:   { label:"🌿 Plant",  bg:"linear-gradient(135deg,#11998e,#38ef7d)" },
+};
+
+// ── TABS ──────────────────────────────────────────────────────────────
+const tabDefs = [
+    { key:"all",    label:"🌈 All",     cls:"all"    },
+    { key:"colour", label:"🎨 Colours", cls:"colour" },
+    { key:"bird",   label:"🐦 Birds",   cls:"bird"   },
+    { key:"animal", label:"🐾 Animals", cls:"animal" },
+    { key:"insect", label:"🦋 Insects", cls:"insect" },
+    { key:"tree",   label:"🌿 Plants",  cls:"tree"   },
+];
+
+let activeFilter = "all";
+let filtered = [...allItems];
+let current = 0;
+
+function buildTabs() {
+    const row = document.getElementById('tabRow');
+    tabDefs.forEach(t => {
+        const btn = document.createElement('button');
+        btn.className = 'tab ' + t.cls + (t.key === activeFilter ? ' active-tab' : '');
+        btn.textContent = t.label;
+        btn.onclick = () => setFilter(t.key);
+        row.appendChild(btn);
+    });
+}
+
+function setFilter(key) {
+    activeFilter = key;
+    filtered = key === "all" ? [...allItems] : allItems.filter(i => i.category === key);
+    current = 0;
+    document.querySelectorAll('.tab').forEach((b, i) => {
+        b.classList.toggle('active-tab', tabDefs[i].key === key);
+    });
+    document.getElementById('categoryName').textContent =
+        tabDefs.find(t => t.key === key).label;
+    showItem();
+}
+
+function showItem() {
+    if (current >= filtered.length) { showEnd(); return; }
+
+    const item = filtered[current];
+    const cfg  = catConfig[item.category];
+
+    // Progress
+    const pct = (current / filtered.length) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressText').textContent =
+        `${current + 1} of ${filtered.length}`;
+
+    // Card background (very light tint)
+    document.getElementById('card').style.background =
+        item.category === 'colour'
+            ? item.hex + '22'
+            : 'rgba(240,240,255,0.5)';
+
+    // Label
+    const lbl = document.getElementById('cardLabel');
+    lbl.textContent = cfg.label;
+    lbl.style.background = cfg.bg;
+
+    // Emoji vs colour swatch
+    const emojiEl  = document.getElementById('emojiDisplay');
+    const swatchEl = document.getElementById('colourSwatch');
+
+    if (item.category === 'colour') {
+        emojiEl.style.display  = 'none';
+        swatchEl.style.display = 'block';
+        swatchEl.style.background = item.hex;
+    } else {
+        emojiEl.style.display  = 'block';
+        swatchEl.style.display = 'none';
+        emojiEl.textContent    = item.emoji;
+    }
+
+    document.getElementById('itemName').textContent = item.name;
+    document.getElementById('itemFact').textContent = item.fact;
+}
+
+function navigate(dir) {
+    current += dir;
+    if (current < 0) current = 0;
+    showItem();
+}
+
+function showEnd() {
+    document.getElementById('mainScreen').style.display = 'none';
+    const end = document.getElementById('endScreen');
+    end.style.display = 'flex';
+    document.getElementById('endMsg').textContent =
+        `You learned all ${filtered.length} items! You are a SUPERSTAR! ⭐`;
+    launchCelebration();
+    setTimeout(launchCelebration, 1200);
+    setTimeout(launchCelebration, 2400);
+}
+
+// Celebration ONLY on end screen
+function launchCelebration() {
+    const items = ['🦋','🌸','⭐','🎊','🎉','💛','💙','💚','❤️','🌈','✨','🌺'];
+    for (let i = 0; i < 35; i++) {
+        setTimeout(() => {
+            const el = document.createElement('div');
+            el.className = 'floating';
+            el.textContent = items[Math.floor(Math.random() * items.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 5000);
+        }, i * 80);
+    }
+}
+
+buildTabs();
+setFilter("all");
+</script>
+</body>
+</html>
